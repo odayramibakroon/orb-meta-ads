@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>ORB Meta Ads</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#26364d;--muted:#91a1b8;--text:#f4f7fb;--accent:#f97316;--green:#35c991;--red:#fb7185}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3552 0,transparent 40%),var(--bg);color:var(--text);font-family:Cairo,Arial,sans-serif;min-height:100vh}
+    .wrap{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:13px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#fb923c,#ea580c);display:grid;place-items:center;font-weight:800;font-size:18px;color:white;box-shadow:0 8px 30px #f9731633}.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.controls{display:flex;gap:10px;align-items:center}select,button{font:inherit;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);padding:10px 14px}button{cursor:pointer;background:var(--accent);border-color:var(--accent);font-weight:700}button:disabled{opacity:.6;cursor:wait}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:20px 0 22px}.hero h2{font-size:25px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#64748b}.dot.ok{background:var(--green);box-shadow:0 0 0 4px #35c9911c}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.section{background:linear-gradient(145deg,#142137,#101a2a);border:1px solid var(--line);border-radius:17px}.card{padding:19px;min-height:130px}.card .label{color:var(--muted);font-size:12px}.card .value{font-size:27px;font-weight:800;direction:ltr;text-align:right;margin-top:10px;letter-spacing:-.5px}.card .hint{font-size:11px;color:#71839c;margin-top:3px}.section{margin-top:18px;padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section h3{font-size:16px;margin:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:13px 11px;text-align:right;border-bottom:1px solid #26364d}th{color:var(--muted);font-weight:600}td{color:#e4ebf5}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#24344b;color:#b8c7da;font-size:11px}.empty{padding:36px 12px;text-align:center;color:var(--muted);font-size:13px}.notice{display:none;margin:0 0 18px;padding:14px 16px;border:1px solid #854d0e;background:#42200666;color:#fed7aa;border-radius:13px;font-size:13px}.foot{text-align:center;color:#63748d;font-size:11px;margin-top:24px}.account{font-size:12px;color:var(--muted);margin-top:4px}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.hero{align-items:flex-start;flex-direction:column}.controls{width:100%}.controls select{flex:1}}
+    @media(max-width:430px){.wrap{padding:22px 14px}.grid{gap:9px}.card{padding:14px;min-height:115px}.card .value{font-size:22px}.hero h2{font-size:22px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">ORB</div><div><h1>ORB Meta Ads</h1><p>لوحة متابعة إعلانات Meta</p></div></div>
+      <div class="controls">
+        <select id="range" aria-label="الفترة الزمنية">
+          <option value="today">اليوم</option><option value="yesterday">أمس</option><option value="last_7d" selected>آخر 7 أيام</option><option value="last_14d">آخر 14 يوم</option><option value="last_30d">آخر 30 يوم</option><option value="this_month">هذا الشهر</option><option value="last_month">الشهر الماضي</option>
+        </select>
+        <button id="refresh">تحديث البيانات</button>
+      </div>
+    </header>
+    <div id="notice" class="notice"></div>
+    <section class="hero">
+      <div><h2 id="accountName">نظرة عامة على الأداء</h2><div class="account" id="accountMeta">بانتظار ربط الحساب الإعلاني</div></div>
+      <div class="status"><span id="dot" class="dot"></span><span id="status">غير متصل</span></div>
+    </section>
+    <section class="grid">
+      <article class="card"><div class="label">إجمالي الإنفاق</div><div class="value" id="spend">—</div><div class="hint">حسب العملة في حساب Meta</div></article>
+      <article class="card"><div class="label">مرات الظهور</div><div class="value" id="impressions">—</div><div class="hint">Impressions</div></article>
+      <article class="card"><div class="label">الوصول</div><div class="value" id="reach">—</div><div class="hint">Reach</div></article>
+      <article class="card"><div class="label">النقرات</div><div class="value" id="clicks">—</div><div class="hint">Clicks</div></article>
+      <article class="card"><div class="label">معدل النقر CTR</div><div class="value" id="ctr">—</div><div class="hint">Click-through rate</div></article>
+      <article class="card"><div class="label">تكلفة النقرة CPC</div><div class="value" id="cpc">—</div><div class="hint">متوسط تكلفة النقرة</div></article>
+      <article class="card"><div class="label">تكلفة الألف ظهور CPM</div><div class="value" id="cpm">—</div><div class="hint">متوسط تكلفة الظهور</div></article>
+      <article class="card"><div class="label">التكرار</div><div class="value" id="frequency">—</div><div class="hint">Frequency</div></article>
+    </section>
+    <section class="section">
+      <div class="section-head"><h3>الحملات الإعلانية</h3><span class="pill" id="campaignCount">0 حملة</span></div>
+      <div class="table-wrap"><table><thead><tr><th>اسم الحملة</th><th>الهدف</th><th>الحالة</th></tr></thead><tbody id="campaignRows"><tr><td colspan="3" class="empty">اربط التوكن لعرض الحملات</td></tr></tbody></table></div>
+    </section>
+    <p class="foot">ORB Meta Ads · اتصال قراءة فقط · لا يتم تعديل أو إيقاف أي إعلان من هذه اللوحة</p>
+  </main>
+<script>
+const $ = id => document.getElementById(id);
+const number = value => value == null ? "—" : Number(value).toLocaleString("en-US",{maximumFractionDigits:2});
+const money = (value,currency) => value == null ? "—" : number(value) + (currency ? " " + currency : "");
+async function load(){
+  const btn=$("refresh"), notice=$("notice"); btn.disabled=true;btn.textContent="جاري التحديث…";notice.style.display="none";
+  try{
+    const response=await fetch("/api/meta?range="+encodeURIComponent($("range").value),{cache:"no-store"});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||"تعذر تحميل البيانات");
+    const t=data.totals||{}, currency=data.account.currency||"";
+    $("accountName").textContent=data.account.name||"الحساب الإعلاني";
+    $("accountMeta").textContent=(data.account.id||"")+" · "+currency+" · "+(data.account.timezone||"");
+    $("dot").classList.add("ok");$("status").textContent="متصل";
+    $("spend").textContent=money(t.spend,currency);
+    ["impressions","reach","clicks"].forEach(k=>$(k).textContent=number(t[k]));
+    $("ctr").textContent=t.ctr==null?"—":number(t.ctr)+"%";
+    $("cpc").textContent=money(t.cpc,currency);$("cpm").textContent=money(t.cpm,currency);
+    $("frequency").textContent=number(t.frequency);
+    $("campaignCount").textContent=(data.campaigns||[]).length+" حملة";
+    $("campaignRows").innerHTML=(data.campaigns||[]).map(c=>"<tr><td>"+escapeHtml(c.name)+"</td><td>"+escapeHtml(c.objective||"—")+"</td><td><span class='pill'>"+escapeHtml(c.effective_status||c.status||"—")+"</span></td></tr>").join("")||"<tr><td colspan='3' class='empty'>لا توجد حملات</td></tr>";
+  }catch(e){notice.textContent=e.message;notice.style.display="block";$("dot").classList.remove("ok");$("status").textContent="بحاجة إلى إعداد";$("accountMeta").textContent="تحقق من متغيرات البيئة وصلاحيات Meta."}
+  finally{btn.disabled=false;btn.textContent="تحديث البيانات"}
+}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("refresh").addEventListener("click",load);$("range").addEventListener("change",load);load();
+</script>
+</body>
+</html>
