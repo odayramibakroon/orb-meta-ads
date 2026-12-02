@@ -1,4 +1,4 @@
-const { requireUser, requireAdmin } = require("./_lib/firebase-admin");
+const { requireUser, requireAdmin } = require("../_lib/firebase-admin");
 module.exports = async (req,res) => {
   res.setHeader("Cache-Control","no-store");
   if(req.method!=="GET")return res.status(405).json({error:"Method not allowed"});
