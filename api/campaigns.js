@@ -22,11 +22,10 @@ module.exports=async(req,res)=>{
     if(media.hostname!=="firebasestorage.googleapis.com")fail("ملف الوسائط يجب أن يكون مرفوعاً إلى تخزين Firebase المرتبط بالمشروع.");
     const expectedBucket=process.env.FIREBASE_STORAGE_BUCKET||"aipro-6e4a2.firebasestorage.app";
     if(!media.pathname.includes("/v0/b/"+encodeURIComponent(expectedBucket)+"/"))fail("ملف الوسائط ليس من مساحة التخزين المعتمدة.");
-    if(!/^\\d{5,30}$/.test(pageId))fail("أدخل رقم Facebook Page ID صحيحاً.");
+    if(!/^\d{5,30}$/.test(pageId))fail("أدخل رقم Facebook Page ID صحيحاً.");
     if(!Number.isFinite(dailyBudget)||dailyBudget<50||dailyBudget>1000000)fail("الميزانية اليومية يجب أن تكون بين 50 و1,000,000 جنيه مصري.");
     if(!/^[A-Z]{2}$/.test(country))fail("أدخل رمز دولة من حرفين مثل EG.");
     if(!Number.isInteger(ageMin)||!Number.isInteger(ageMax)||ageMin<18||ageMax>65||ageMin>ageMax)fail("تحقق من نطاق العمر (18 إلى 65).");
-    const mediaTypeHeader=mediaType==="image"?"image/jpeg":"video/mp4";
     const uploadValues=mediaType==="image"?{url:mediaUrl}:{file_url:mediaUrl};
     const uploaded=await graph(account+(mediaType==="image"?"/adimages":"/advideos"),uploadValues);
     let mediaId;
