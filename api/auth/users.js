@@ -12,6 +12,7 @@ module.exports = async (req,res) => {
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({error:"أدخل بريداً إلكترونياً صحيحاً."});
       if(email===(process.env.ADMIN_EMAIL||"").trim().toLowerCase())return res.status(400).json({error:"هذا البريد هو بريد المدير الأساسي."});
       const user=await auth.createUser({email,displayName:displayName||undefined, emailVerified:false, disabled:false});
+      await auth.setCustomUserClaims(user.uid,{approved:true,role:"viewer"});
       const passwordResetLink=await auth.generatePasswordResetLink(email,{url:process.env.APP_URL||"https://orb-meta-ads.vercel.app"});
       return res.status(201).json({uid:user.uid,email:user.email,passwordResetLink});
     }
