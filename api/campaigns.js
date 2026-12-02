@@ -26,30 +26,12 @@ module.exports=async(req,res)=>{
     if(!Number.isFinite(dailyBudget)||dailyBudget<50||dailyBudget>1000000)fail("الميزانية اليومية يجب أن تكون بين 50 و1,000,000 جنيه مصري.");
     if(!/^[A-Z]{2}$/.test(country))fail("أدخل رمز دولة من حرفين مثل EG.");
     if(!Number.isInteger(ageMin)||!Number.isInteger(ageMax)||ageMin<18||ageMax>65||ageMin>ageMax)fail("تحقق من نطاق العمر (18 إلى 65).");
-    const mediaResponse=await fetch(mediaUrl);
-    if(!mediaResponse.ok)fail("تعذر تنزيل ملف الوسائط من Firebase Storage. تحقق من قواعد التخزين.");
-    const contentType=mediaResponse.headers.get("content-type")||"";
-    const bytes=Buffer.from(await mediaResponse.arrayBuffer());
-    if(!bytes.length||bytes.length>100*1024*1024)fail("حجم الملف غير صالح أو أكبر من 100 ميجابايت.");
-    const allowed=mediaType==="image"?["image/jpeg","image/png","image/webp"]:["video/mp4","video/quicktime"];
-    if(!allowed.includes(contentType.split(";")[0]))fail("امتداد/نوع الملف لا يطابق نوع الوسائط المختار.");
-    const account=accountValue.startsWith("act_")?accountValue:"act_"+accountValue;
-    const base="https://graph.facebook.com/"+VERSION+"/";
-    async function graph(path,values){
-      const body=new URLSearchParams({...values,access_token:token});
-      const r=await fetch(base+path,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
-      const d=await r.json();if(!r.ok||d.error){const e=new Error(d.error?.error_user_msg||d.error?.message||"Meta API error");e.metaCode=d.error?.code;throw e}return d;
-    }
-    const uploadForm=new FormData();
-    uploadForm.append("source",new Blob([bytes],{type:contentType}),mediaType==="image"?"creative-image": "creative-video.mp4");
-    const uploadUrl=new URL(base+account+(mediaType==="image"?"/adimages":"/advideos"));
-    uploadUrl.searchParams.set("access_token",token);
-    const uploadResponse=await fetch(uploadUrl,{method:"POST",body:uploadForm});
-    const uploaded=await uploadResponse.json();
-    if(!uploadResponse.ok||uploaded.error){const e=new Error(uploaded.error?.message||"Meta media upload failed");e.metaCode=uploaded.error?.code;throw e}
+    const mediaTypeHeader=mediaType==="image"?"image/jpeg":"video/mp4";
+    const uploadValues=mediaType==="image"?{url:mediaUrl}:{file_url:mediaUrl};
+    const uploaded=await graph(account+(mediaType==="image"?"/adimages":"/advideos"),uploadValues);
     let mediaId;
     if(mediaType==="image"){
-      const images=uploaded.images||{},first=Object.values(images)[0];mediaId=first?.hash;
+      const first=Object.values(uploaded.images||{})[0];mediaId=first?.hash;
       if(!mediaId)fail("Meta لم تُرجع معرّف الصورة.");
     }else{
       mediaId=uploaded.id;if(!mediaId)fail("Meta لم تُرجع معرّف الفيديو.");
