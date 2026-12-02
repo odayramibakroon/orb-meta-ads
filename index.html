@@ -26,6 +26,18 @@
       <div id="notice" class="notice"></div>
       <section class="hero"><div><h2 id="accountName">نظرة عامة على الأداء</h2><div class="account" id="accountMeta">بانتظار ربط الحساب الإعلاني</div></div><div class="status"><span id="dot" class="dot"></span><span id="status">غير متصل</span></div></section>
       <div class="controls"><select id="range" aria-label="الفترة الزمنية"><option value="today">اليوم</option><option value="yesterday">أمس</option><option value="last_7d" selected>آخر 7 أيام</option><option value="last_14d">آخر 14 يوم</option><option value="last_30d">آخر 30 يوم</option><option value="this_month">هذا الشهر</option><option value="last_month">الشهر الماضي</option></select><button id="refresh">تحديث البيانات</button></div>
+      <section class="section" id="orbAssistant">
+        <div class="section-head"><div><h3>مساعد ORB الذكي</h3><div class="muted">اسأل عن نتائج إعلاناتك وسيحلل بيانات Meta الحقيقية</div></div><span class="pill">قراءة فقط</span></div>
+        <div id="assistantMessages" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:6px 2px;margin-bottom:12px">
+          <div class="card" style="min-height:0">أهلاً! أقدر أحلل الإنفاق والمبيعات وROAS والمنصات والجمهور والمناطق والأجهزة، وأقارن الإعلانات وأقترح تحسينات. لا أستطيع تنفيذ تغييرات على حملاتك من هنا.</div>
+        </div>
+        <form id="assistantForm">
+          <label class="field">اكتب سؤالك<input id="assistantQuestion" maxlength="2000" required placeholder="مثلاً: أي إعلان جاب أفضل عائد؟ وأين نصرف أقل؟"></label>
+          <div class="controls"><button id="assistantSend" type="submit">اسأل المساعد</button><span class="muted">يستخدم بيانات الفترة المحددة بالأعلى</span></div>
+        </form>
+        <div id="assistantNotice" class="notice" style="margin-top:12px"></div>
+        <p class="muted">بيانات الإعلانات تُرسل إلى OpenAI API لتحليلها عند إرسال السؤال. لا يتم إرسال توكن Meta أو مفاتيح Firebase.</p>
+      </section>
       <section class="grid" style="margin-top:16px">
         <article class="card"><div class="label">إجمالي الإنفاق</div><div class="value" id="spend">—</div><div class="hint">حسب عملة حساب Meta</div></article>
         <article class="card"><div class="label">مرات الظهور</div><div class="value" id="impressions">—</div><div class="hint">Impressions</div></article>
@@ -111,6 +123,24 @@ async function showAdDetails(adId){
 }
 $("adRows").addEventListener("click",e=>{const row=e.target.closest("[data-ad-id]");if(row)showAdDetails(row.dataset.adId)});
 $("closeAdDetails").addEventListener("click",()=>{$("adDetails").classList.add("hidden");selectedAdId=null});
+let assistantHistory=[];
+function addAssistantMessage(role,text){
+ const wrap=$("assistantMessages"),item=document.createElement("div");
+ item.className="card";item.style.minHeight="0";item.style.whiteSpace="pre-wrap";
+ item.style.borderColor=role==="user"?"#9a5a2b":"var(--line)";
+ item.textContent=(role==="user"?"أنت: ":"مساعد ORB: ")+text;
+ wrap.appendChild(item);wrap.scrollTop=wrap.scrollHeight;
+}
+$("assistantForm").addEventListener("submit",async e=>{
+ e.preventDefault();const question=$("assistantQuestion").value.trim();if(!question)return;
+ const b=$("assistantSend");b.disabled=true;b.textContent="جاري التحليل…";$("assistantNotice").style.display="none";
+ addAssistantMessage("user",question);assistantHistory.push({role:"user",content:question});$("assistantQuestion").value="";
+ try{
+  const d=await api("/api/assistant",{method:"POST",body:JSON.stringify({messages:assistantHistory.slice(-10),range:$("range").value,adId:selectedAdId||null})});
+  addAssistantMessage("assistant",d.answer);assistantHistory.push({role:"assistant",content:d.answer});
+ }catch(err){notice("assistantNotice",err.message,true)}
+ finally{b.disabled=false;b.textContent="اسأل المساعد"}
+});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginBtn");b.disabled=true;try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("password").value=""}catch(err){notice("loginNotice","تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور وأن الحساب مفعّل.",true)}finally{b.disabled=false}});
 $("logout").addEventListener("click",()=>signOut(auth));$("refresh").addEventListener("click",load);$("range").addEventListener("change",load);
 let uploadedMediaUrl="",uploadedMediaType="image",previewObjectUrl="";
