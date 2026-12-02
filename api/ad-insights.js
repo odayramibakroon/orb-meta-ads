@@ -11,6 +11,13 @@ module.exports=async(req,res)=>{
   const adId=String(req.query.adId||"").trim();
   if(!/^\d{5,30}$/.test(adId))return res.status(400).json({error:"معرّف الإعلان غير صحيح."});
   const preset=PRESETS.has(String(req.query.range||""))?String(req.query.range):"last_7d";
+  const accountId=account.startsWith("act_")?account:"act_"+account;
+  const verifyUrl=new URL("https://graph.facebook.com/"+VERSION+"/"+adId);
+  verifyUrl.searchParams.set("fields","account_id");
+  verifyUrl.searchParams.set("access_token",token);
+  const verifyResponse=await fetch(verifyUrl),verifyData=await verifyResponse.json();
+  if(!verifyResponse.ok||verifyData.error)throw new Error(verifyData.error?.message||"تعذر التحقق من الإعلان.");
+  if(verifyData.account_id!==accountId.replace("act_",""))return res.status(403).json({error:"هذا الإعلان لا يتبع الحساب الإعلاني المحدد."});
   const base="https://graph.facebook.com/"+VERSION+"/";
   async function graph(params){
    const url=new URL(base+adId+"/insights");
