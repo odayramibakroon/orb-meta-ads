@@ -42,7 +42,29 @@
         <div class="table-wrap"><table><thead><tr><th>الإعلان</th><th>الحملة</th><th>المجموعة</th><th>الإنفاق</th><th>الظهور</th><th>الوصول</th><th>النقرات</th><th>CTR</th><th>CPC</th><th>المشتريات</th><th>قيمة المشتريات</th><th>ROAS</th></tr></thead><tbody id="adRows"><tr><td colspan="12" class="empty">لا توجد بيانات بعد</td></tr></tbody></table></div>
         <p class="muted">قد لا تظهر المشتريات أو قيمتها أو ROAS إذا لم يسجل Meta أحداث شراء.</p>
       </section>
-      <section id="adminPanel" class="section hidden">
+      <section id="adminPanel" class="section hidden"><section class="section" style="margin-top:0">
+          <div class="section-head"><div><h3>إنشاء حملة إعلانية</h3><div class="muted">إنشاء حملة زيارات إلى موقعك — تبدأ متوقفة للمراجعة</div></div><span class="pill">للمدير فقط</span></div>
+          <div id="createNotice" class="notice"></div>
+          <form id="createCampaignForm">
+            <div class="formrow">
+              <label class="field">اسم الحملة<input id="campaignName" required minlength="3" maxlength="100" placeholder="مثلاً: حملة عروض ديسمبر"></label>
+              <label class="field">Facebook Page ID<input id="pageId" required inputmode="numeric" pattern="[0-9]{5,30}" placeholder="رقم صفحة فيسبوك"></label>
+              <label class="field">الميزانية اليومية بالجنيه المصري<input id="dailyBudget" type="number" required min="50" max="1000000" step="1" value="100"></label>
+              <label class="field">رابط الموقع (HTTPS)<input id="websiteUrl" type="url" required placeholder="https://example.com"></label>
+              <label class="field">رابط صورة الإعلان (HTTPS)<input id="imageUrl" type="url" required placeholder="رابط صورة عامة يمكن لـ Meta الوصول إليها"></label>
+              <label class="field">الدولة<input id="targetCountry" required maxlength="2" pattern="[A-Za-z]{2}" value="EG" placeholder="EG"></label>
+              <label class="field">العمر من<input id="ageMin" type="number" min="18" max="65" value="18" required></label>
+              <label class="field">العمر إلى<input id="ageMax" type="number" min="18" max="65" value="45" required></label>
+              <label class="field">عنوان الإعلان<input id="adHeadline" maxlength="100" placeholder="عنوان قصير (اختياري)"></label>
+              <label class="field">زر الدعوة للإجراء<select id="adCta"><option value="LEARN_MORE">معرفة المزيد</option><option value="SHOP_NOW">تسوق الآن</option><option value="SIGN_UP">سجل الآن</option><option value="CONTACT_US">تواصل معنا</option><option value="GET_OFFER">احصل على العرض</option></select></label>
+            </div>
+            <label class="field">نص الإعلان<textarea id="adText" required maxlength="2000" rows="4" style="width:100%;margin:5px 0 12px;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit" placeholder="اكتب النص الذي سيظهر مع الإعلان"></textarea></label>
+            <label class="field">وصف إضافي<input id="adDescription" maxlength="200" placeholder="اختياري"></label>
+            <p class="muted">النسخة الأولى تنشئ حملة هدفها الزيارات (Traffic) مع مجموعة إعلانية وإعلان واحد. الميزانية بالجنيه المصري. تأكد من امتلاكك صلاحية استخدام الصفحة والصورة.</p>
+            <button id="createCampaignBtn" type="submit">إنشاء الحملة متوقفة</button>
+          </form>
+        </section>
+        
         <div class="section-head"><div><h3>إدارة المستخدمين</h3><div class="muted">إضافة مستخدمين وإيقاف حساباتهم</div></div><span class="pill">مدير</span></div>
         <div id="adminNotice" class="notice"></div>
         <form id="inviteForm"><div class="formrow"><label class="field">البريد الإلكتروني للمستخدم<input id="newEmail" type="email" required></label><label class="field">الاسم (اختياري)<input id="newName" type="text"></label></div><button id="inviteBtn" type="submit">إنشاء مستخدم وإصدار رابط تعيين كلمة مرور</button></form>
@@ -50,7 +72,7 @@
         <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>البريد</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="usersRows"><tr><td colspan="3" class="empty">تحميل المستخدمين…</td></tr></tbody></table></div>
       </section>
     </section>
-    <p class="foot">ORB Meta Ads · لوحة خاصة · عرض بيانات الإعلانات فقط</p>
+    <p class="foot">ORB Meta Ads · لوحة خاصة · إدارة وتقارير الإعلانات</p>
   </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -65,6 +87,18 @@ async function load(){const b=$("refresh"),n=$("notice");b.disabled=true;b.textC
 async function loadUsers(){try{const d=await api("/api/auth/users");$("usersRows").innerHTML=d.users.map(u=>"<tr><td>"+escapeHtml(u.email)+"</td><td>"+(u.disabled?"<span class='pill'>موقوف</span>":"<span class='pill'>نشط</span>")+"</td><td>"+(u.isAdmin?"مدير أساسي":u.disabled?"—":"<button class='danger' data-disable='"+escapeHtml(u.uid)+"'>إيقاف</button>")+"</td></tr>").join("")||"<tr><td colspan='3' class='empty'>لا يوجد مستخدمون</td></tr>"}catch(e){notice("adminNotice",e.message,true)}}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginBtn");b.disabled=true;try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("password").value=""}catch(err){notice("loginNotice","تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور وأن الحساب مفعّل.",true)}finally{b.disabled=false}});
 $("logout").addEventListener("click",()=>signOut(auth));$("refresh").addEventListener("click",load);$("range").addEventListener("change",load);
+$("createCampaignForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=$("createCampaignBtn");b.disabled=true;b.textContent="جاري إنشاء الحملة…";$("createNotice").style.display="none";
+  const payload={name:$("campaignName").value.trim(),pageId:$("pageId").value.trim(),website:$("websiteUrl").value.trim(),imageUrl:$("imageUrl").value.trim(),text:$("adText").value.trim(),headline:$("adHeadline").value.trim()||$("campaignName").value.trim(),description:$("adDescription").value.trim(),dailyBudget:$("dailyBudget").value,country:$("targetCountry").value.trim().toUpperCase(),ageMin:$("ageMin").value,ageMax:$("ageMax").value,cta:$("adCta").value};
+  try{
+    const d=await api("/api/campaigns",{method:"POST",body:JSON.stringify(payload)});
+    notice("createNotice","تم إنشاء الحملة والإعلان بحالة متوقفة (Paused). لم يبدأ الإنفاق. رقم الحملة: "+d.ids.campaign+" — رقم الإعلان: "+d.ids.ad);
+    $("createCampaignForm").reset();$("dailyBudget").value="100";$("targetCountry").value="EG";$("ageMin").value="18";$("ageMax").value="45";
+    await load();
+  }catch(err){notice("createNotice",err.message,true)}
+  finally{b.disabled=false;b.textContent="إنشاء الحملة متوقفة"}
+});
 $("inviteForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("inviteBtn");b.disabled=true;$("adminNotice").style.display="none";$("resetLinkWrap").classList.add("hidden");try{const d=await api("/api/auth/users",{method:"POST",body:JSON.stringify({email:$("newEmail").value.trim(),displayName:$("newName").value.trim()})});$("resetLink").href=d.passwordResetLink;$("resetLinkWrap").classList.remove("hidden");$("newEmail").value="";$("newName").value="";await loadUsers();notice("adminNotice","تم إنشاء الحساب. انسخ رابط تعيين كلمة المرور وأرسله للمستخدم.")}catch(err){notice("adminNotice",err.message,true)}finally{b.disabled=false}});
 $("usersRows").addEventListener("click",async e=>{const uid=e.target?.dataset?.disable;if(!uid||!confirm("هل تريد إيقاف هذا المستخدم؟"))return;try{await api("/api/auth/users",{method:"PATCH",body:JSON.stringify({uid,disabled:true})});await loadUsers()}catch(err){notice("adminNotice",err.message,true)}});
 onAuthStateChanged(auth,async user=>{if(!user){$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");$("topControls").classList.add("hidden");return}try{const me=await api("/api/auth/me");$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("topControls").classList.remove("hidden");$("signedEmail").textContent=user.email||"";if(me.isAdmin){$("adminPanel").classList.remove("hidden");await loadUsers()}else $("adminPanel").classList.add("hidden");await load()}catch(e){await signOut(auth);$("loginView").classList.remove("hidden");notice("loginNotice",e.message,true)}});
