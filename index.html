@@ -1,77 +1,67 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>ORB Meta Ads</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>ORB Meta Ads</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
     :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#26364d;--muted:#91a1b8;--text:#f4f7fb;--accent:#f97316;--green:#35c991;--red:#fb7185}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3552 0,transparent 40%),var(--bg);color:var(--text);font-family:Cairo,Arial,sans-serif;min-height:100vh}
-    .wrap{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:13px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#fb923c,#ea580c);display:grid;place-items:center;font-weight:800;font-size:18px;color:white;box-shadow:0 8px 30px #f9731633}.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.controls{display:flex;gap:10px;align-items:center}select,button{font:inherit;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);padding:10px 14px}button{cursor:pointer;background:var(--accent);border-color:var(--accent);font-weight:700}button:disabled{opacity:.6;cursor:wait}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:20px 0 22px}.hero h2{font-size:25px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#64748b}.dot.ok{background:var(--green);box-shadow:0 0 0 4px #35c9911c}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.section{background:linear-gradient(145deg,#142137,#101a2a);border:1px solid var(--line);border-radius:17px}.card{padding:19px;min-height:130px}.card .label{color:var(--muted);font-size:12px}.card .value{font-size:27px;font-weight:800;direction:ltr;text-align:right;margin-top:10px;letter-spacing:-.5px}.card .hint{font-size:11px;color:#71839c;margin-top:3px}.section{margin-top:18px;padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section h3{font-size:16px;margin:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:13px 11px;text-align:right;border-bottom:1px solid #26364d}th{color:var(--muted);font-weight:600}td{color:#e4ebf5}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#24344b;color:#b8c7da;font-size:11px}.empty{padding:36px 12px;text-align:center;color:var(--muted);font-size:13px}.notice{display:none;margin:0 0 18px;padding:14px 16px;border:1px solid #854d0e;background:#42200666;color:#fed7aa;border-radius:13px;font-size:13px}.foot{text-align:center;color:#63748d;font-size:11px;margin-top:24px}.account{font-size:12px;color:var(--muted);margin-top:4px}
-    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.hero{align-items:flex-start;flex-direction:column}.controls{width:100%}.controls select{flex:1}}
-    @media(max-width:430px){.wrap{padding:22px 14px}.grid{gap:9px}.card{padding:14px;min-height:115px}.card .value{font-size:22px}.hero h2{font-size:22px}}
+    .wrap{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:13px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#fb923c,#ea580c);display:grid;place-items:center;font-weight:800;font-size:18px;color:white}.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    select,input,button{font:inherit;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);padding:10px 14px}input{width:100%;margin:5px 0 12px}button{cursor:pointer;background:var(--accent);border-color:var(--accent);font-weight:700}button.secondary{background:var(--panel2);border-color:var(--line)}button.danger{background:#7f1d1d;border-color:#991b1b}button:disabled{opacity:.6;cursor:wait}
+    .panel,.card,.section{background:linear-gradient(145deg,#142137,#101a2a);border:1px solid var(--line);border-radius:17px}.panel{max-width:440px;margin:8vh auto;padding:28px}.panel h2{margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.field{display:block;font-size:13px;color:#cbd5e1;margin-top:12px}.notice{display:none;margin:0 0 18px;padding:14px 16px;border:1px solid #854d0e;background:#42200666;color:#fed7aa;border-radius:13px;font-size:13px}.notice.error{border-color:#7f1d1d;background:#450a0a66;color:#fecaca}
+    .hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:20px 0 22px}.hero h2{font-size:25px;margin:0 0 4px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#64748b}.dot.ok{background:var(--green)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{padding:19px;min-height:130px}.card .label{color:var(--muted);font-size:12px}.card .value{font-size:27px;font-weight:800;direction:ltr;text-align:right;margin-top:10px}.card .hint{font-size:11px;color:#71839c;margin-top:3px}.section{margin-top:18px;padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section h3{font-size:16px;margin:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:13px 11px;text-align:right;border-bottom:1px solid #26364d}th{color:var(--muted)}td{color:#e4ebf5}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#24344b;color:#b8c7da;font-size:11px}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px}.foot{text-align:center;color:#63748d;font-size:11px;margin-top:24px}.account{font-size:12px;color:var(--muted);margin-top:4px}.hidden{display:none!important}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.user-actions{display:flex;gap:8px}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.hero{align-items:flex-start;flex-direction:column}.controls{width:100%}.controls select{flex:1}}@media(max-width:430px){.wrap{padding:22px 14px}.grid{gap:9px}.card{padding:14px;min-height:115px}.card .value{font-size:22px}.formrow{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <main class="wrap">
-    <header class="top">
-      <div class="brand"><div class="logo">ORB</div><div><h1>ORB Meta Ads</h1><p>لوحة متابعة إعلانات Meta</p></div></div>
-      <div class="controls">
-        <select id="range" aria-label="الفترة الزمنية">
-          <option value="today">اليوم</option><option value="yesterday">أمس</option><option value="last_7d" selected>آخر 7 أيام</option><option value="last_14d">آخر 14 يوم</option><option value="last_30d">آخر 30 يوم</option><option value="this_month">هذا الشهر</option><option value="last_month">الشهر الماضي</option>
-        </select>
-        <button id="refresh">تحديث البيانات</button>
-      </div>
-    </header>
-    <div id="notice" class="notice"></div>
-    <section class="hero">
-      <div><h2 id="accountName">نظرة عامة على الأداء</h2><div class="account" id="accountMeta">بانتظار ربط الحساب الإعلاني</div></div>
-      <div class="status"><span id="dot" class="dot"></span><span id="status">غير متصل</span></div>
+    <header class="top"><div class="brand"><div class="logo">ORB</div><div><h1>ORB Meta Ads</h1><p>لوحة متابعة إعلانات Meta الخاصة بك</p></div></div><div id="topControls" class="controls hidden"><span id="signedEmail" class="muted"></span><button id="logout" class="secondary">تسجيل الخروج</button></div></header>
+    <section id="loginView" class="panel">
+      <h2>تسجيل الدخول</h2><p class="muted">هذه لوحة خاصة. سجّل الدخول بالحساب الذي أضافه المدير.</p>
+      <div id="loginNotice" class="notice"></div>
+      <form id="loginForm"><label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label><label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><button id="loginBtn" type="submit" style="width:100%">دخول آمن</button></form>
     </section>
-    <section class="grid">
-      <article class="card"><div class="label">إجمالي الإنفاق</div><div class="value" id="spend">—</div><div class="hint">حسب العملة في حساب Meta</div></article>
-      <article class="card"><div class="label">مرات الظهور</div><div class="value" id="impressions">—</div><div class="hint">Impressions</div></article>
-      <article class="card"><div class="label">الوصول</div><div class="value" id="reach">—</div><div class="hint">Reach</div></article>
-      <article class="card"><div class="label">النقرات</div><div class="value" id="clicks">—</div><div class="hint">Clicks</div></article>
-      <article class="card"><div class="label">معدل النقر CTR</div><div class="value" id="ctr">—</div><div class="hint">Click-through rate</div></article>
-      <article class="card"><div class="label">تكلفة النقرة CPC</div><div class="value" id="cpc">—</div><div class="hint">متوسط تكلفة النقرة</div></article>
-      <article class="card"><div class="label">تكلفة الألف ظهور CPM</div><div class="value" id="cpm">—</div><div class="hint">متوسط تكلفة الظهور</div></article>
-      <article class="card"><div class="label">التكرار</div><div class="value" id="frequency">—</div><div class="hint">Frequency</div></article>
+    <section id="appView" class="hidden">
+      <div id="notice" class="notice"></div>
+      <section class="hero"><div><h2 id="accountName">نظرة عامة على الأداء</h2><div class="account" id="accountMeta">بانتظار ربط الحساب الإعلاني</div></div><div class="status"><span id="dot" class="dot"></span><span id="status">غير متصل</span></div></section>
+      <div class="controls"><select id="range" aria-label="الفترة الزمنية"><option value="today">اليوم</option><option value="yesterday">أمس</option><option value="last_7d" selected>آخر 7 أيام</option><option value="last_14d">آخر 14 يوم</option><option value="last_30d">آخر 30 يوم</option><option value="this_month">هذا الشهر</option><option value="last_month">الشهر الماضي</option></select><button id="refresh">تحديث البيانات</button></div>
+      <section class="grid" style="margin-top:16px">
+        <article class="card"><div class="label">إجمالي الإنفاق</div><div class="value" id="spend">—</div><div class="hint">حسب عملة حساب Meta</div></article>
+        <article class="card"><div class="label">مرات الظهور</div><div class="value" id="impressions">—</div><div class="hint">Impressions</div></article>
+        <article class="card"><div class="label">الوصول</div><div class="value" id="reach">—</div><div class="hint">Reach</div></article>
+        <article class="card"><div class="label">النقرات</div><div class="value" id="clicks">—</div><div class="hint">Clicks</div></article>
+        <article class="card"><div class="label">معدل النقر CTR</div><div class="value" id="ctr">—</div><div class="hint">Click-through rate</div></article>
+        <article class="card"><div class="label">تكلفة النقرة CPC</div><div class="value" id="cpc">—</div><div class="hint">متوسط تكلفة النقرة</div></article>
+        <article class="card"><div class="label">تكلفة الألف ظهور CPM</div><div class="value" id="cpm">—</div><div class="hint">متوسط تكلفة الظهور</div></article>
+        <article class="card"><div class="label">التكرار</div><div class="value" id="frequency">—</div><div class="hint">Frequency</div></article>
+      </section>
+      <section class="section"><div class="section-head"><h3>الحملات الإعلانية</h3><span class="pill" id="campaignCount">0 حملة</span></div><div class="table-wrap"><table><thead><tr><th>اسم الحملة</th><th>الهدف</th><th>الحالة</th></tr></thead><tbody id="campaignRows"><tr><td colspan="3" class="empty">لا توجد بيانات بعد</td></tr></tbody></table></div></section>
+      <section id="adminPanel" class="section hidden">
+        <div class="section-head"><div><h3>إدارة المستخدمين</h3><div class="muted">إضافة مستخدمين وإيقاف حساباتهم</div></div><span class="pill">مدير</span></div>
+        <div id="adminNotice" class="notice"></div>
+        <form id="inviteForm"><div class="formrow"><label class="field">البريد الإلكتروني للمستخدم<input id="newEmail" type="email" required></label><label class="field">الاسم (اختياري)<input id="newName" type="text"></label></div><button id="inviteBtn" type="submit">إنشاء مستخدم وإصدار رابط تعيين كلمة مرور</button></form>
+        <p id="resetLinkWrap" class="muted hidden">رابط تعيين كلمة المرور (انسخه وأرسله للمستخدم): <a id="resetLink" target="_blank" rel="noopener">فتح الرابط</a></p>
+        <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>البريد</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="usersRows"><tr><td colspan="3" class="empty">تحميل المستخدمين…</td></tr></tbody></table></div>
+      </section>
     </section>
-    <section class="section">
-      <div class="section-head"><h3>الحملات الإعلانية</h3><span class="pill" id="campaignCount">0 حملة</span></div>
-      <div class="table-wrap"><table><thead><tr><th>اسم الحملة</th><th>الهدف</th><th>الحالة</th></tr></thead><tbody id="campaignRows"><tr><td colspan="3" class="empty">اربط التوكن لعرض الحملات</td></tr></tbody></table></div>
-    </section>
-    <p class="foot">ORB Meta Ads · اتصال قراءة فقط · لا يتم تعديل أو إيقاف أي إعلان من هذه اللوحة</p>
+    <p class="foot">ORB Meta Ads · لوحة خاصة · عرض بيانات الإعلانات فقط</p>
   </main>
-<script>
-const $ = id => document.getElementById(id);
-const number = value => value == null ? "—" : Number(value).toLocaleString("en-US",{maximumFractionDigits:2});
-const money = (value,currency) => value == null ? "—" : number(value) + (currency ? " " + currency : "");
-async function load(){
-  const btn=$("refresh"), notice=$("notice"); btn.disabled=true;btn.textContent="جاري التحديث…";notice.style.display="none";
-  try{
-    const response=await fetch("/api/meta?range="+encodeURIComponent($("range").value),{cache:"no-store"});
-    const data=await response.json();
-    if(!response.ok) throw new Error(data.error||"تعذر تحميل البيانات");
-    const t=data.totals||{}, currency=data.account.currency||"";
-    $("accountName").textContent=data.account.name||"الحساب الإعلاني";
-    $("accountMeta").textContent=(data.account.id||"")+" · "+currency+" · "+(data.account.timezone||"");
-    $("dot").classList.add("ok");$("status").textContent="متصل";
-    $("spend").textContent=money(t.spend,currency);
-    ["impressions","reach","clicks"].forEach(k=>$(k).textContent=number(t[k]));
-    $("ctr").textContent=t.ctr==null?"—":number(t.ctr)+"%";
-    $("cpc").textContent=money(t.cpc,currency);$("cpm").textContent=money(t.cpm,currency);
-    $("frequency").textContent=number(t.frequency);
-    $("campaignCount").textContent=(data.campaigns||[]).length+" حملة";
-    $("campaignRows").innerHTML=(data.campaigns||[]).map(c=>"<tr><td>"+escapeHtml(c.name)+"</td><td>"+escapeHtml(c.objective||"—")+"</td><td><span class='pill'>"+escapeHtml(c.effective_status||c.status||"—")+"</span></td></tr>").join("")||"<tr><td colspan='3' class='empty'>لا توجد حملات</td></tr>";
-  }catch(e){notice.textContent=e.message;notice.style.display="block";$("dot").classList.remove("ok");$("status").textContent="بحاجة إلى إعداد";$("accountMeta").textContent="تحقق من متغيرات البيئة وصلاحيات Meta."}
-  finally{btn.disabled=false;btn.textContent="تحديث البيانات"}
-}
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyAsc_lajt0isSh18pH0Y6aCb4GqBSwklEI",authDomain:"aipro-6e4a2.firebaseapp.com",projectId:"aipro-6e4a2",storageBucket:"aipro-6e4a2.firebasestorage.app",messagingSenderId:"448639636920",appId:"1:448639636920:web:79397a1a5a9fb134992b4d",measurementId:"G-8YKTYMB4Y5"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),$=id=>document.getElementById(id);
+const num=v=>v==null?"—":Number(v).toLocaleString("en-US",{maximumFractionDigits:2}),money=(v,c)=>v==null?"—":num(v)+(c?" "+c:"");
+function notice(id,msg,error=false){const el=$(id);el.textContent=msg;el.classList.toggle("error",error);el.style.display="block"}
+async function api(path,options={}){const user=auth.currentUser;if(!user)throw new Error("سجّل الدخول أولاً");const token=await user.getIdToken();const r=await fetch(path,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+token,"Content-Type":"application/json"}});const d=await r.json();if(!r.ok)throw new Error(d.error||"حدث خطأ");return d}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("refresh").addEventListener("click",load);$("range").addEventListener("change",load);load();
+async function load(){const b=$("refresh"),n=$("notice");b.disabled=true;b.textContent="جاري التحديث…";n.style.display="none";try{const d=await api("/api/meta?range="+encodeURIComponent($("range").value)),t=d.totals||{},c=d.account.currency||"";$("accountName").textContent=d.account.name||"الحساب الإعلاني";$("accountMeta").textContent=(d.account.id||"")+" · "+c+" · "+(d.account.timezone||"");$("dot").classList.add("ok");$("status").textContent="متصل";$("spend").textContent=money(t.spend,c);["impressions","reach","clicks"].forEach(k=>$(k).textContent=num(t[k]));$("ctr").textContent=t.ctr==null?"—":num(t.ctr)+"%";$("cpc").textContent=money(t.cpc,c);$("cpm").textContent=money(t.cpm,c);$("frequency").textContent=num(t.frequency);$("campaignCount").textContent=(d.campaigns||[]).length+" حملة";$("campaignRows").innerHTML=(d.campaigns||[]).map(x=>"<tr><td>"+escapeHtml(x.name)+"</td><td>"+escapeHtml(x.objective||"—")+"</td><td><span class='pill'>"+escapeHtml(x.effective_status||x.status||"—")+"</span></td></tr>").join("")||"<tr><td colspan='3' class='empty'>لا توجد حملات</td></tr>"}catch(e){notice("notice",e.message,true);$("dot").classList.remove("ok");$("status").textContent="تعذر الاتصال"}finally{b.disabled=false;b.textContent="تحديث البيانات"}}
+async function loadUsers(){try{const d=await api("/api/auth/users");$("usersRows").innerHTML=d.users.map(u=>"<tr><td>"+escapeHtml(u.email)+"</td><td>"+(u.disabled?"<span class='pill'>موقوف</span>":"<span class='pill'>نشط</span>")+"</td><td>"+(u.isAdmin?"مدير أساسي":u.disabled?"—":"<button class='danger' data-disable='"+escapeHtml(u.uid)+"'>إيقاف</button>")+"</td></tr>").join("")||"<tr><td colspan='3' class='empty'>لا يوجد مستخدمون</td></tr>"}catch(e){notice("adminNotice",e.message,true)}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginBtn");b.disabled=true;try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("password").value=""}catch(err){notice("loginNotice","تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور وأن الحساب مفعّل.",true)}finally{b.disabled=false}});
+$("logout").addEventListener("click",()=>signOut(auth));$("refresh").addEventListener("click",load);$("range").addEventListener("change",load);
+$("inviteForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("inviteBtn");b.disabled=true;$("adminNotice").style.display="none";$("resetLinkWrap").classList.add("hidden");try{const d=await api("/api/auth/users",{method:"POST",body:JSON.stringify({email:$("newEmail").value.trim(),displayName:$("newName").value.trim()})});$("resetLink").href=d.passwordResetLink;$("resetLinkWrap").classList.remove("hidden");$("newEmail").value="";$("newName").value="";await loadUsers();notice("adminNotice","تم إنشاء الحساب. انسخ رابط تعيين كلمة المرور وأرسله للمستخدم.")}catch(err){notice("adminNotice",err.message,true)}finally{b.disabled=false}});
+$("usersRows").addEventListener("click",async e=>{const uid=e.target?.dataset?.disable;if(!uid||!confirm("هل تريد إيقاف هذا المستخدم؟"))return;try{await api("/api/auth/users",{method:"PATCH",body:JSON.stringify({uid,disabled:true})});await loadUsers()}catch(err){notice("adminNotice",err.message,true)}});
+onAuthStateChanged(auth,async user=>{if(!user){$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");$("topControls").classList.add("hidden");return}try{const me=await api("/api/auth/me");$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("topControls").classList.remove("hidden");$("signedEmail").textContent=user.email||"";if(me.isAdmin){$("adminPanel").classList.remove("hidden");await loadUsers()}else $("adminPanel").classList.add("hidden");await load()}catch(e){await signOut(auth);$("loginView").classList.remove("hidden");notice("loginNotice",e.message,true)}});
 </script>
-</body>
-</html>
+</body></html>
