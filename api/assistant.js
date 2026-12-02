@@ -86,7 +86,7 @@ module.exports = async (req, res) => {
       if (!/^\d{5,30}$/.test(requestedAdId)) return res.status(400).json({error:"معرّف الإعلان غير صحيح."});
       const owned = (adInsights.data || []).find(x => x.ad_id === requestedAdId);
       if (!owned) return res.status(403).json({error:"الإعلان المحدد ليس ضمن نتائج الحساب والفترة الحالية."});
-      selectedAd = ads.find(x => x.name === (owned.ad_name || "إعلان بدون اسم") && x.campaign === (owned.campaign_name || "")) || null;
+      selectedAd = ads.find(x => x.id === requestedAdId) || null;
     }
 
     const context = {
@@ -112,7 +112,7 @@ module.exports = async (req, res) => {
       {role:"user",content:"بيانات حساب Meta الفعلية (JSON):\n" + JSON.stringify(context)},
       ...messages
     ];
-    const model = process.env.OPENAI_MODEL || "gpt-5.5";
+    const model = process.env.OPENAI_MODEL || "gpt-6.2-astra";
     const aiResponse = await fetch("https://api.openai.com/v1/responses",{
       method:"POST",
       headers:{"Authorization":"Bearer "+openaiKey,"Content-Type":"application/json"},
