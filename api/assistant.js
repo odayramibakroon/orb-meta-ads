@@ -65,6 +65,7 @@ module.exports = async (req, res) => {
       const value = (row.action_values || []).find(x => purchaseTypes.includes(x.action_type));
       const spend = Number(row.spend || 0), revenue = Number(value?.value || 0);
       return {
+        id:row.ad_id,
         name:row.ad_name || "إعلان بدون اسم",
         campaign:row.campaign_name || "",
         adset:row.adset_name || "",
@@ -112,7 +113,7 @@ module.exports = async (req, res) => {
       {role:"user",content:"بيانات حساب Meta الفعلية (JSON):\n" + JSON.stringify(context)},
       ...messages
     ];
-    const model = process.env.OPENAI_MODEL || "gpt-6.2-astra";
+    const model = process.env.OPENAI_MODEL || "gpt-5.5";
     const aiResponse = await fetch("https://api.openai.com/v1/responses",{
       method:"POST",
       headers:{"Authorization":"Bearer "+openaiKey,"Content-Type":"application/json"},
