@@ -1,0 +1,9 @@
+{
+  "name": "orb-meta-ads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private Meta Ads dashboard with Firebase Authentication",
+  "dependencies": {
+    "firebase-admin": "^13.4.0"
+  }
+}
