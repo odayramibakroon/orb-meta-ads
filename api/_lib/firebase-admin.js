@@ -14,7 +14,12 @@ async function requireUser(req) {
   const decoded = await app.auth().verifyIdToken(header.slice(7));
   const record = await app.auth().getUser(decoded.uid);
   if (record.disabled) { const e = new Error("هذا الحساب موقوف."); e.status = 403; throw e; }
-  return { app, decoded, record };
+  const ownerEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const isOwner = !!decoded.email && decoded.email.toLowerCase() === ownerEmail && !!ownerEmail;
+  // Firebase Email/Password may allow account creation at provider level. Only owner and
+  // accounts explicitly approved by the admin API are allowed to access protected endpoints.
+  if (!isOwner && decoded.approved !== true) { const e = new Error("هذا الحساب غير معتمد من مدير النظام."); e.status = 403; throw e; }
+  return { app, decoded, record, isOwner };
 }
 function requireAdmin(decoded) {
   const expected = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
