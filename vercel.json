@@ -2,6 +2,15 @@
   "functions": {
     "api/meta.js": {
       "maxDuration": 10
+    },
+    "api/cron/refresh-meta-token.js": {
+      "maxDuration": 30
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/refresh-meta-token",
+      "schedule": "0 3 * * *"
+    }
+  ]
 }
